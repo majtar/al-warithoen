@@ -7,4 +7,4 @@ Website van Stichting Al Warithoen, Haarlem. Eén pagina, zonder installatie of 
 
 ## Gegevens aanpassen
 
-Open `index.html`, zoek naar `HIER ZELF INVULLEN` en vul in: e-mail, telefoon, WhatsApp, website, voortgang per project en iDEAL-links. Wat leeg blijft, verschijnt niet of staat op de site als "Volgt binnenkort".
+Open `index.html`, zoek naar `HIER ZELF INVULLEN` en vul in: e-mail, telefoon, WhatsApp, formulier, website, voortgang per project en iDEAL-links. Wat leeg blijft, verschijnt niet of staat op de site als "Volgt binnenkort".

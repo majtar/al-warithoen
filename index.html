@@ -88,7 +88,21 @@ dd{margin:0;font:600 18px/1.4 var(--sans);overflow-wrap:anywhere}
 #qrwrap{display:flex;align-items:center;gap:18px;margin-top:22px;flex-wrap:wrap}
 #qr{background:#fff;border-radius:10px;width:190px;height:190px;flex:none}#qr svg{display:block;width:100%;height:100%}
 .note{font-size:16px;color:var(--muted);margin:0;flex:1 1 150px}
-.contact{margin-top:28px;max-width:560px}
+.contact{margin-top:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:32px 48px;align-items:start}
+.cform{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:30px;display:grid;gap:18px}
+.cform h3{margin:0;font-size:23px}
+.cform label{display:block;font:600 16px var(--sans);margin-bottom:7px}.cform small{font-weight:400;font-size:15px;color:var(--muted)}
+.cform input,.cform textarea,.cform select{font-weight:400;border-color:var(--line);box-shadow:inset 0 0 0 1px #7f978a99}
+.cform input:focus,.cform textarea:focus,.cform select:focus{border-color:var(--accent)}
+.cform [aria-invalid=true]{border-color:#c23b2c;box-shadow:inset 0 0 0 1px #c23b2c}
+.rij{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}.rij>div{min-width:0}
+textarea{width:100%;padding:12px 14px;border:1.5px solid var(--accent);border-radius:12px;background:var(--surface);color:var(--ink);font:17px/1.5 var(--sans);resize:vertical}
+.fout{font:600 15px/1.4 var(--sans);color:#b3291b;margin:6px 0 0}
+@media (prefers-color-scheme:dark){.fout{color:#ff9d90}}
+.cform .btn{justify-self:start;margin:0}.cform .btn:disabled{background:var(--line);color:var(--muted);cursor:not-allowed;filter:none}
+#f-stand:empty{display:none}#f-stand{color:var(--ink);font:600 16px/1.5 var(--sans)}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px}
+@media (max-width:820px){.contact{grid-template-columns:1fr}.cform{padding:22px 18px}}
 .bottom{background:var(--deep);color:#d9e4dd;text-align:center;padding:34px 20px calc(34px + env(safe-area-inset-bottom,0px));font:15px/1.7 var(--sans)}
 .bottom a{color:#e8c777}
 .teaser{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:30px;border-radius:14px;overflow:hidden;background:#0e3d2c;color:#fff;text-decoration:none}
@@ -287,7 +301,7 @@ body.heeft-wa .bottom{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px)
 </fieldset>
 <label class="lbl" for="proj">Waar mag uw gift naartoe?</label>
 <select id="proj"><option value="">Waar het het hardst nodig is</option><option value="Ontsluitingsweg Al Hoceima">Ontsluitingsweg Al Hoceima</option><option value="Waterputten">Waterputten</option><option value="Moskeeen">Moskeeën</option><option value="Weeshuizen">Weeshuizen</option><option value="Sportvoorzieningen">Sportvoorzieningen</option><option value="Onderwijs">Onderwijs</option><option value="Onderdak">Onderdak en levensbehoeften</option></select>
-<p class="note" style="margin-top:22px">Wilt u een project op naam of een grotere gift doen? Neem gerust <a href="#contact">contact</a> met ons op.</p>
+<p class="note" style="margin-top:22px">Wilt u een project op naam of een grotere gift doen? Neem gerust <a href="#contact" data-o="Project op naam of grotere gift">contact</a> met ons op.</p>
 </div>
 <div class="pay">
 <dl><div id="sumrow" hidden aria-live="polite"><dt>Uw gift</dt><dd id="sum"></dd></div>
@@ -303,13 +317,25 @@ body.heeft-wa .bottom{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px)
 <div class="band"><section id="contact">
 <h2>Contact</h2>
 <p class="lead">Heeft u een vraag, een projectidee of wilt u samenwerken? Neem contact met ons op.</p>
-<div class="contact"><dl>
+<div class="contact"><div class="gegevens"><dl>
 <dt>Stichting</dt><dd>Stichting Al Warithoen</dd>
 <dt>Gevestigd te</dt><dd>Haarlem</dd>
 <dt>E-mail</dt><dd id="mail">Volgt binnenkort</dd>
 <dt>Telefoon</dt><dd id="tel">Volgt binnenkort</dd>
 <div id="warij" hidden><dt style="margin-top:14px">WhatsApp</dt><dd id="watekst"></dd></div>
 <dt>KvK-nummer</dt><dd>97808741</dd></dl></div>
+<form id="cform" class="cform" novalidate hidden>
+<h3>Stuur ons een bericht</h3>
+<div class="rij"><div><label for="f-naam">Naam</label><input id="f-naam" name="naam" autocomplete="name" required data-fout="Vul uw naam in."></div>
+<div><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email" required data-fout="Vul een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.nl."></div></div>
+<div class="rij"><div><label for="f-tel">Telefoon <small>(niet verplicht)</small></label><input id="f-tel" name="telefoon" type="tel" autocomplete="tel"></div>
+<div><label for="f-ond">Onderwerp</label><select id="f-ond" name="onderwerp"><option>Algemene vraag</option><option>Ontsluitingsweg Al Hoceima</option><option>Project op naam of grotere gift</option><option>Projectidee</option><option>Samenwerken</option></select></div></div>
+<div><label for="f-ber">Uw bericht</label><textarea id="f-ber" name="bericht" rows="6" required data-fout="Schrijf kort waar het over gaat."></textarea></div>
+<input name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn green" id="f-knop">Verstuur bericht</button>
+<p class="note" id="f-stand" role="status"></p>
+<p class="note">Wij gebruiken uw gegevens alleen om uw bericht te beantwoorden.</p>
+</form>
 </section></div>
 </main>
 <a id="wa" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.400-4.200A8 8 0 1 1 8.400 18.700ZM9 10h6M9 13.500h4"/></svg>WhatsApp ons</a>
@@ -322,6 +348,7 @@ var INSTELLINGEN={
  email:'',        /* bijvoorbeeld 'info@uwdomein.nl' */
  telefoon:'',     /* bijvoorbeeld '023 123 45 67' */
  whatsapp:'',     /* bijvoorbeeld '06 12345678'; de WhatsApp-knop verschijnt vanzelf */
+ formulier:'',    /* verzendadres van een formulierdienst, bijvoorbeeld Formspree. Leeg: het formulier opent de mail-app van de bezoeker met uw e-mailadres */
  website:'',      /* adres van uw site, bijvoorbeeld 'https://www.uwdomein.nl', voor de deelknop */
  /* Voortgang per project: hele euro's, zonder punten. De balk verschijnt zodra het doel is ingevuld. */
  bijgewerkt:'',   /* bijvoorbeeld '1 januari 2027' */
@@ -455,6 +482,28 @@ var basis=(C.website||(/^http/.test(location.protocol)&&self===top?location.href
 $('deelwa').href='https://wa.me/?text='+encodeURIComponent(dt1+(adres?' '+adres:''));$('deelwa').hidden=false;
 if(navigator.share&&adres&&self===top){$('deel').hidden=false;$('deelwa').hidden=true;$('deel').addEventListener('click',function(){navigator.share({title:'Ontsluitingsweg Al Hoceima',text:dt1,url:adres}).catch(function(){});});}
 if(navigator.clipboard&&adres){var du=$('deelurl');du.hidden=false;du.addEventListener('click',function(){navigator.clipboard.writeText(adres).then(function(){du.textContent='Link gekopieerd';},function(){du.textContent='Kopiëren lukt niet';});});}
+/* contactformulier */
+var cf=$('cform'),fk=$('f-knop'),fs=$('f-stand'),kan=C.formulier||C.email||nr;
+cf.hidden=false;
+document.querySelectorAll('[data-o]').forEach(function(a){a.addEventListener('click',function(){$('f-ond').value=a.dataset.o;});});
+if(!kan){fk.disabled=true;cf.querySelector('h3').after(fs);fs.textContent='Het formulier gaat binnenkort open. Versturen kan nu nog niet.';}
+else if(!C.formulier)fk.textContent=C.email?'Verder in uw mail-app':'Verder in WhatsApp';
+function keur(v){var ok=v.value.trim()&&v.checkValidity(),id=v.id+'-fout',p=$(id);
+ if(ok){if(p)p.remove();v.removeAttribute('aria-invalid');v.removeAttribute('aria-describedby');}
+ else if(!p){p=document.createElement('p');p.id=id;p.className='fout';p.textContent=v.dataset.fout;v.after(p);v.setAttribute('aria-invalid','true');v.setAttribute('aria-describedby',id);}
+ return ok;}
+cf.addEventListener('input',function(e){if(e.target.getAttribute('aria-invalid'))keur(e.target);});
+cf.addEventListener('submit',function(e){e.preventDefault();if(!kan)return;
+ var mis=[].filter.call(cf.querySelectorAll('[required]'),function(v){return !keur(v);});
+ if(mis.length){mis[0].focus();return;}
+ var g=function(i){return $(i).value.trim();},ond=g('f-ond');
+ var tekst=g('f-ber')+'\n\nNaam: '+g('f-naam')+'\nE-mail: '+g('f-mail')+(g('f-tel')?'\nTelefoon: '+g('f-tel'):'');
+ if(C.formulier){fk.disabled=true;fs.textContent='Bezig met versturen...';
+  fetch(C.formulier,{method:'POST',body:new FormData(cf),headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;cf.reset();fs.textContent='Bedankt, uw bericht is verstuurd.';},function(){throw 0;}).catch(function(){fs.textContent='Versturen is niet gelukt. Uw tekst staat er nog. Probeer het later opnieuw'+(C.email?' of mail naar '+C.email:'')+'.';}).then(function(){fk.disabled=false;});return;}
+ if(C.email){location.href='mailto:'+C.email+'?subject='+encodeURIComponent(ond)+'&body='+encodeURIComponent(tekst);
+  fs.textContent='Uw mail-app gaat open. Druk daar op verzenden. Gebeurt er niets? Mail dan naar '+C.email+'.';}
+ else{var u='https://wa.me/'+nr+'?text='+encodeURIComponent(ond+'\n\n'+tekst);if(!window.open(u,'_blank'))location.href=u;fs.textContent='WhatsApp gaat open. Druk daar op verzenden.';}
+});
 
 /* hadith van de dag */
 var H=[
