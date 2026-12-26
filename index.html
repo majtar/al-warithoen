@@ -483,7 +483,7 @@ var nr=(C.whatsapp||'').replace(/\D/g,'').replace(/^00/,'').replace(/^0/,'31').r
 if(nr){var wl='https://wa.me/'+nr+'?text='+encodeURIComponent('Salaam, ik heb een vraag over Stichting Al Warithoen.');
  $('wa').href=wl;$('wa').hidden=false;$('warij').hidden=false;link('watekst',C.whatsapp,wl);$('watekst').firstChild.target='_blank';document.body.classList.add('heeft-wa');}
 /* delen */
-var basis=(C.website||(/^http/.test(location.protocol)&&self===top?location.href:'')).split('#')[0],adres=basis?basis+'#al-hoceima':'',
+var basis=(C.website||(/^http/.test(location.protocol)&&self===top?location.href:'')).split(/[?#]/)[0],adres=basis?basis+'#al-hoceima':'',
  dt1='Steun de ontsluitingsweg bij Al Hoceima, een project van Stichting Al Warithoen.';
 $('deelwa').href='https://wa.me/?text='+encodeURIComponent(dt1+(adres?' '+adres:''));$('deelwa').hidden=false;
 if(navigator.share&&adres&&self===top){$('deel').hidden=false;$('deelwa').hidden=true;$('deel').addEventListener('click',function(){navigator.share({title:'Ontsluitingsweg Al Hoceima',text:dt1,url:adres}).catch(function(){});});}
