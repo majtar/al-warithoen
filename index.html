@@ -191,6 +191,10 @@ body.heeft-wa .bottom{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px)
 .alvast{margin-top:16px;border-radius:14px;background:#f6efdc;color:#1d2b25;padding:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 34px;align-items:center}
 .weg .alvast h3{margin:0 0 6px;color:#14573f}.alvast p{margin:0}.alvast .groot{font-size:19px;line-height:1.5}.alvast .klein{font:15px/1.5 var(--sans);color:#4c5a53;margin-top:12px}.alvast .acts{margin:0}.alvast .btn{background:#14573f;color:#fff}.alvast .btn.alt{background:none;color:#14573f;border-color:#14573f}
 @media (max-width:720px){.pad{grid-template-columns:1fr}.pad li{padding:0 0 24px 40px}.pad li:last-child{padding-bottom:0}.pad li:not(:last-child)::after{left:10px;right:auto;top:22px;bottom:0;width:2px;height:auto}.opties{grid-template-columns:1fr;gap:26px}.opties em{top:50%}}
+
+#privacy{border:0;padding:0;width:min(720px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);border-radius:16px;background:var(--surface);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+#privacy::backdrop{background:#04180fcc}
+.pv{padding:clamp(22px,5vw,42px)}.pv h3{font-size:21px;margin:26px 0 6px;color:var(--accent)}.pv p{margin:0 0 12px}.pv ul{margin:0 0 12px;padding-left:20px}.pv li{margin-bottom:6px}.pv .btn{margin:10px 0 0}.pv .note{margin-top:22px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{header,.hero::before,.btn,nav{display:none}}
 </style>
@@ -339,13 +343,35 @@ body.heeft-wa .bottom{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px)
 <input name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="btn green" id="f-knop">Verstuur bericht</button>
 <p class="note" id="f-stand" role="status"></p>
-<p class="note">Wij gebruiken uw gegevens alleen om uw bericht te beantwoorden.</p>
+<p class="note">Wij gebruiken uw gegevens alleen om uw bericht te beantwoorden. Lees onze <a href="#privacy">privacyverklaring</a>.</p>
 </form>
 </section></div>
 </main>
 <a id="wa" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.400-4.200A8 8 0 1 1 8.400 18.700ZM9 10h6M9 13.500h4"/></svg>WhatsApp ons</a>
 
-<footer class="bottom"><div class="teller" id="teller" hidden><div><b id="t-tot"></b>bezoeken in totaal</div><div><b id="t-dag"></b>vandaag</div></div>© <span id="jaar">2026</span> Stichting Al Warithoen · Haarlem · KvK 97808741<br><a href="#doneer">Doneer</a></footer>
+<footer class="bottom"><div class="teller" id="teller" hidden><div><b id="t-tot"></b>bezoeken in totaal</div><div><b id="t-dag"></b>vandaag</div></div>© <span id="jaar">2026</span> Stichting Al Warithoen · Haarlem · KvK 97808741<br><a href="#doneer">Doneer</a> · <a href="#privacy">Privacyverklaring</a></footer>
+<dialog id="privacy" aria-labelledby="pv-kop"><div class="pv">
+<h2 id="pv-kop">Privacyverklaring</h2>
+<p>Stichting Al Warithoen gaat zorgvuldig om met uw persoonsgegevens. Hier leest u welke gegevens wij gebruiken, waarom en hoe lang.</p>
+<h3>Wie zijn wij</h3>
+<p>Stichting Al Warithoen, gevestigd in Haarlem, KvK-nummer 97808741, is verantwoordelijk voor de verwerking van uw gegevens. <span id="pv-contact">Onze contactgegevens vindt u bij <a href="#contact">Contact</a>.</span></p>
+<h3>Als u doneert</h3>
+<p>Bij een overboeking ontvangen wij via de bank uw naam, IBAN, het bedrag en de omschrijving. Die gebruiken wij om uw gift te verwerken en aan het juiste project te besteden, en voor onze administratie. Dat doen wij omdat de wet een administratie verplicht en omdat wij uw gift goed willen verantwoorden. Wij bewaren deze gegevens zolang de wet dat voorschrijft, in de regel 7 jaar.</p>
+<h3>Als u contact opneemt</h3>
+<p>Wij gebruiken uw naam, e-mailadres, eventueel uw telefoonnummer en uw bericht alleen om u te antwoorden. Dat is ons gerechtvaardigd belang. Wij bewaren uw bericht niet langer dan nodig is om het af te handelen.</p>
+<h3>Als u deze website bezoekt</h3>
+<p>Wij plaatsen geen cookies en volgen u niet. Wel gebruikt de site diensten van anderen. Uw browser maakt daarmee verbinding, waardoor zij uw IP-adres ontvangen:</p>
+<ul><li><b>GitHub Pages</b> maakt de website bereikbaar en legt IP-adressen vast voor de beveiliging.</li><li><b>Google Fonts</b> levert de lettertypen.</li><li><b>Abacus</b> telt het aantal bezoeken. Wij zien alleen het totaal en het aantal van vandaag, niet wie er kwam.</li></ul>
+<p>Om u niet dubbel te tellen, onthoudt uw browser dat u vandaag al geteld bent. Dat verdwijnt als u het tabblad sluit. Wij gebruiken deze diensten omdat wij belang hebben bij een veilige, goed leesbare website en willen weten hoe vaak die bezocht wordt.</p>
+<p>Deelt u een project via WhatsApp, dan geldt de privacyverklaring van WhatsApp.</p>
+<h3>Delen met anderen</h3>
+<p>Wij verkopen uw gegevens niet. Wij delen ze alleen als dat nodig is voor de doelen hierboven, zoals met onze bank, of als de wet dat verplicht. De genoemde diensten kunnen gegevens buiten de Europese Unie verwerken, bijvoorbeeld in de Verenigde Staten.</p>
+<h3>Uw rechten</h3>
+<p>U mag uw gegevens inzien, laten verbeteren, laten verwijderen, het gebruik laten beperken of ze laten overdragen. Ook kunt u bezwaar maken tegen het gebruik. Neem daarvoor contact met ons op. Bent u het niet eens met hoe wij met uw gegevens omgaan, dan kunt u een klacht indienen bij de <a href="https://www.autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener">Autoriteit Persoonsgegevens</a>.</p>
+<p class="note">Laatst gewijzigd op 26 december 2026. Verandert er iets, dan passen wij deze verklaring aan.</p>
+<button type="button" class="btn green" id="pv-dicht">Sluiten</button>
+</div></dialog>
+
 
 <script>
 /* ===== HIER ZELF INVULLEN (tussen de aanhalingstekens) ===== */
@@ -521,6 +547,16 @@ if(C.teller&&location.protocol==='https:'&&self===top)(function(){
   $('t-tot').textContent=w[0].toLocaleString('nl-NL');$('t-dag').textContent=w[1].toLocaleString('nl-NL');$('teller').hidden=false;
  }).catch(function(){});
 })();
+/* privacyverklaring, ook te openen via #privacy */
+var pv=$('privacy');
+if(C.email){$('pv-contact').textContent='U bereikt ons via ';var pe=document.createElement('a');pe.href='mailto:'+C.email;pe.textContent=C.email;$('pv-contact').append(pe,'.');}
+function openPv(){if(!pv.open){pv.showModal();pv.scrollTop=0;}}
+document.querySelectorAll('a[href="#privacy"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();openPv();});});
+$('pv-dicht').addEventListener('click',function(){pv.close();});
+pv.addEventListener('click',function(e){if(e.target===pv||e.target.closest('a[href="#contact"]'))pv.close();});
+pv.addEventListener('close',function(){if(location.hash==='#privacy')history.replaceState(null,'',location.pathname+location.search);});
+if(location.hash==='#privacy')openPv();
+addEventListener('hashchange',function(){if(location.hash==='#privacy')openPv();});
 
 /* hadith van de dag */
 var H=[
