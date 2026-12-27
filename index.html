@@ -34,7 +34,7 @@ nav a:hover{color:var(--accent)}
 nav a.give{background:var(--fill);color:#fff;border-radius:999px;padding:11px 20px;margin-left:6px}
 #menu{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:46px;height:46px;color:var(--ink);cursor:pointer;padding:10px}
 #menu svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-@media (max-width:720px){
+@media (max-width:880px){
  .js #menu{display:block}
  .js nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 20px 18px;flex-direction:column;align-items:stretch;gap:0}
  .js nav.open{display:flex}
@@ -204,7 +204,7 @@ body.heeft-wa .bottom{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px)
 <a class="skip" href="#inhoud">Naar de inhoud</a>
 <header><div class="bar"><a class="logo" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="42" height="42" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b7a59"/><stop offset="1" stop-color="#0e3d2c"/></linearGradient><linearGradient id="ld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d58b"/><stop offset="1" stop-color="#c0922f"/></linearGradient><mask id="lm"><rect width="200" height="200" fill="#000"/><circle cx="100" cy="114" r="12" fill="#fff"/><circle cx="105.5" cy="111" r="10" fill="#000"/></mask></defs><rect x="38" y="38" width="124" height="124" rx="5" fill="#f6efdc" stroke="#c0922f" stroke-width="3"/><rect x="38" y="38" width="124" height="124" rx="5" fill="#f6efdc" stroke="#c0922f" stroke-width="3" transform="rotate(45 100 100)"/><circle cx="100" cy="100" r="54" fill="url(#lg)"/><circle cx="100" cy="100" r="49" fill="none" stroke="#e8c777" stroke-width="1.3" opacity=".7"/><g transform="translate(100 102) scale(.74) translate(-100 -100)"><path d="M100 56C100 56 73 91 73 111a27 27 0 0 0 54 0C127 91 100 56 100 56Z" fill="url(#ld)"/><circle cx="100" cy="114" r="12" fill="#0e3d2c" mask="url(#lm)"/></g></svg><span>Stichting <b>Al Warithoen</b></span></a>
 <button id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-<nav id="nav" aria-label="Hoofdmenu"><a href="#wie">Wie zijn wij</a><a href="#projecten">Projecten</a><a href="#contact">Contact</a><a class="give" href="#doneer">Doneer</a></nav></div></header>
+<nav id="nav" aria-label="Hoofdmenu"><a href="#wie">Wie zijn wij</a><a href="#projecten">Projecten</a><a href="community.html">Community</a><a href="#contact">Contact</a><a class="give" href="#doneer">Doneer</a></nav></div></header>
 
 <main id="inhoud">
 <div class="hero" id="top">
@@ -349,7 +349,7 @@ body.heeft-wa .bottom{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px)
 </main>
 <a id="wa" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.400-4.200A8 8 0 1 1 8.400 18.700ZM9 10h6M9 13.500h4"/></svg>WhatsApp ons</a>
 
-<footer class="bottom"><div class="teller" id="teller" hidden><div><b id="t-tot"></b>bezoeken in totaal</div><div><b id="t-dag"></b>vandaag</div></div>© <span id="jaar">2026</span> Stichting Al Warithoen · Haarlem · KvK 97808741<br><a href="#doneer">Doneer</a> · <a href="#privacy">Privacyverklaring</a></footer>
+<footer class="bottom"><div class="teller" id="teller" hidden><div><b id="t-tot"></b>bezoeken in totaal</div><div><b id="t-dag"></b>vandaag</div></div>© <span id="jaar">2026</span> Stichting Al Warithoen · Haarlem · KvK 97808741<br><a href="#doneer">Doneer</a> · <a href="community.html">Community</a> · <a href="#privacy">Privacyverklaring</a></footer>
 <dialog id="privacy" aria-labelledby="pv-kop"><div class="pv">
 <h2 id="pv-kop">Privacyverklaring</h2>
 <p>Stichting Al Warithoen gaat zorgvuldig om met uw persoonsgegevens. Hier leest u welke gegevens wij gebruiken, waarom en hoe lang.</p>
@@ -557,6 +557,8 @@ pv.addEventListener('click',function(e){if(e.target===pv||e.target.closest('a[hr
 pv.addEventListener('close',function(){if(location.hash==='#privacy')history.replaceState(null,'',location.pathname+location.search);});
 if(location.hash==='#privacy')openPv();
 addEventListener('hashchange',function(){if(location.hash==='#privacy')openPv();});
+/* project vooraf gekozen vanaf de communitypagina */
+(function(){var p=new URLSearchParams(location.search).get('project');if(p&&[].some.call(proj.options,function(o){return o.value===p;})){proj.value=p;show();}})();
 
 /* hadith van de dag */
 var H=[
