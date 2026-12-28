@@ -17,7 +17,7 @@ Open `community.html` en zoek naar `HIER ZELF AANPASSEN`. Daar staan de projecte
 ## Cijfers onderaan de site
 
 - Nu online, vandaag en totaal worden geteld via abacus.jasoncameron.dev. Een bezoek telt per browsersessie een keer per dag. "Nu online" is een schatting: wie de site in de laatste vijf minuten open had.
-- Donateurs houdt u zelf bij: vul het aantal in bij `donateurs` in `index.html`. Bij 0 is het niet te zien.
+- Donateurs houdt u zelf bij: vul het aantal in bij `donateurs` in `index.html`. Leeg is niet te zien.
 - Zet `?stil` achter het adres om te kijken zonder mee te tellen.
 
 ## Concept en online
